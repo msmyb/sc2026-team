@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scarborough Connects 2026 — Team Directory</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --ink: #0e1a12;
+  --paper: #f5f2eb;
+  --green: #1a5c3a;
+  --green-light: #e8f2ec;
+  --green-mid: #2d7a52;
+  --teal: #1d6b5e;
+  --gold: #b5892a;
+  --gold-light: #fdf3dc;
+  --coral: #c0472c;
+  --coral-light: #faeae6;
+  --slate: #4a5568;
+  --muted: #8a9099;
+  --border: rgba(14,26,18,0.12);
+  --card-bg: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', Georgia, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.page-header {
+  background: var(--green);
+  color: #fff;
+  padding: 3rem 2.5rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -80px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.page-header::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 20%;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+.header-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: .75rem;
+}
+.header-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: .75rem;
+}
+.header-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 300;
+  max-width: 520px;
+  line-height: 1.6;
+}
+.header-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.stat { }
+.stat-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: #fff;
+  line-height: 1;
+}
+.stat-lbl {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-top: 3px;
+}
+
+.controls {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: .875rem 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.filter-lbl {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-right: 4px;
+}
+.filter-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--slate);
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.filter-btn:hover { background: var(--green-light); border-color: var(--green-mid); color: var(--green); }
+.filter-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+.search-wrap {
+  margin-left: auto;
+  position: relative;
+}
+.search-input {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 6px 12px 6px 32px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  width: 200px;
+  transition: border-color .15s;
+}
+.search-input:focus { border-color: var(--green-mid); }
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.content { padding: 2rem 2.5rem 3rem; }
+
+.section {
+  margin-bottom: 2.5rem;
+  transition: opacity .2s;
+}
+.section.hidden { display: none; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.25rem;
+  padding-bottom: .75rem;
+  border-bottom: 1.5px solid var(--border);
+}
+.section-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  letter-spacing: -.02em;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.section-count {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 2px;
+}
+.section-note {
+  font-size: 11px;
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.125rem 1.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform .15s, box-shadow .15s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 14px 0 0 14px;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: .875rem;
+}
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  letter-spacing: -.02em;
+}
+.card-info { flex: 1; min-width: 0; }
+.card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+.card-role {
+  font-size: 11.5px;
+  color: var(--slate);
+  line-height: 1.4;
+}
+.card-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: .5rem;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-label {
+  font-size: 11px;
+  font-weight: 500;
+}
+.card-contact {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.card-contact a {
+  color: inherit;
+  text-decoration: none;
+}
+.card-contact a:hover { color: var(--green); text-decoration: underline; }
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: .625rem;
+}
+.tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: .03em;
+}
+
+.tag-new { background: #e8f5ee; color: #1a5c3a; }
+.tag-lead { background: #f0eef9; color: #4a3f8a; }
+.tag-uncertain { background: #fdf3dc; color: #8a5c10; }
+.tag-notlist { background: #faeae6; color: #8a2c18; }
+.tag-critical { background: #faeae6; color: #c0472c; }
+.tag-blocked { background: #fff4e0; color: #8a5c10; }
+.tag-overloaded { background: #faeae6; color: #c0472c; }
+
+.status-active { background: #1d9e75; }
+.status-watching { background: #ba7517; }
+.status-attn { background: #e24b4a; }
+.status-onboard { background: #888780; }
+
+.s-active { color: #1a6649; }
+.s-watching { color: #7a4a0a; }
+.s-attn { color: #a0312a; }
+.s-onboard { color: #5a5a58; }
+
+.partner-section { margin-top: 2.5rem; }
+.partner-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.partner-card {
+  background: var(--card-bg);
+  border: 1.5px dashed var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.partner-card:hover { border-style: solid; background: var(--green-light); }
+.partner-org {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+.partner-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+
+.page-footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--paper);
+}
+.page-footer strong { color: var(--green); font-weight: 600; }
+
+.no-results {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+  font-size: 14px;
+  display: none;
+}
+
+@media print {
+  .controls { display: none; }
+  .card:hover { transform: none; box-shadow: none; }
+  body { background: #fff; }
+}
+@media (max-width: 640px) {
+  .page-header { padding: 2rem 1.25rem; }
+  .controls { padding: .75rem 1.25rem; }
+  .content { padding: 1.25rem 1.25rem 2rem; }
+  .cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="header-eyebrow">White Haven Community Football Club</div>
+  <h1 class="header-title">Scarborough Connects 2026</h1>
+  <p class="header-sub">Team directory — where Scarborough comes together. All programme leads, coordinators, partners and board members.</p>
+  <div class="header-stats">
+    <div class="stat"><div class="stat-val">30</div><div class="stat-lbl">Team members</div></div>
+    <div class="stat"><div class="stat-val">10</div><div class="stat-lbl">Active projects</div></div>
+    <div class="stat"><div class="stat-val">6</div><div class="stat-lbl">Functional teams</div></div>
+    <div class="stat"><div class="stat-val">4</div><div class="stat-lbl">Partner orgs</div></div>
+  </div>
+</header>
+
+<div class="controls">
+  <span class="filter-lbl">Filter</span>
+  <button class="filter-btn active" onclick="filter('all',this)">All</button>
+  <button class="filter-btn" onclick="filter('board',this)">Board</button>
+  <button class="filter-btn" onclick="filter('pm',this)">PM team</button>
+  <button class="filter-btn" onclick="filter('mp',this)">M&amp;P</button>
+  <button class="filter-btn" onclick="filter('web',this)">Web dev</button>
+  <button class="filter-btn" onclick="filter('yip',this)">YIP</button>
+  <button class="filter-btn" onclick="filter('fin',this)">Finance</button>
+  <button class="filter-btn" onclick="filter('partner',this)">Partners</button>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+    <input class="search-input" type="text" placeholder="Search name or role..." oninput="search(this.value)" />
+  </div>
+</div>
+
+<div class="content">
+
+<div id="nr" class="no-results">No team members match your search.</div>
+
+<!-- BOARD -->
+<div class="section" data-team="board">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e8e6f6;color:#3c3489">BD</div>
+    <div>
+      <div class="section-title">Board of Directors <span class="section-count">/ 4 members</span></div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card" data-name="Joe Fernandes" data-role="President Board Member" style="--accent:#3c3489">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#3c3489;border-radius:14px 0 0 14px"></div>
+      <div class="card-top">
+        <div class="avatar" style="background:#e8e6f6;color:#3c3489">JF</div>
+        <div class="card-info">
+          <div class="card-name">Joe Fernandes</div>
+          <div class="card-role">President · Board Member</div>
+        </div>
+      </div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:fcwhitehaven@gmail.com">fcwhitehaven@gmail.com</a><br>416-558-1330</div>
+      <div class="card-tags"><span class="tag tag-lead">President</span></div>
+    </div>
+    <div class="card" data-name="Gurpurv Kukreja" data-role="VP Board Member Website">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#3c3489;border-radius:14px 0 0 14px"></div>
+      <div class="card-top">
+        <div class="avatar" style="background:#e8e6f6;color:#3c3489">GK</div>
+        <div class="card-info">
+          <div class="card-name">Gurpurv Kukreja</div>
+          <div class="card-role">VP · Board Member · Website oversight</div>
+        </div>
+      </div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:gurpurv19@gmail.com">gurpurv19@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-lead">VP</span></div>
+    </div>
+    <div class="card" data-name="David Hahn" data-role="Board Member Finance CMA">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#3c3489;border-radius:14px 0 0 14px"></div>
+      <div class="card-top">
+        <div class="avatar" style="background:#e8e6f6;color:#3c3489">DH</div>
+        <div class="card-info">
+          <div class="card-name">David Hahn</div>
+          <div class="card-role">Board Member · Finance Lead (CMA)</div>
+        </div>
+      </div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:daveh.cma@gmail.com">daveh.cma@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-lead">Board</span></div>
+    </div>
+    <div class="card" data-name="Jennifer Robinson" data-role="Board Member PM oversight">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#3c3489;border-radius:14px 0 0 14px"></div>
+      <div class="card-top">
+        <div class="avatar" style="background:#e8e6f6;color:#3c3489">JR</div>
+        <div class="card-info">
+          <div class="card-name">Jennifer Robinson</div>
+          <div class="card-role">Board Member · PM oversight</div>
+        </div>
+      </div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:jennifer.robinson3@sympatico.ca">jennifer.robinson3@sympatico.ca</a></div>
+      <div class="card-tags"><span class="tag tag-lead">Board</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PM TEAM -->
+<div class="section" data-team="pm">
+  <div class="section-header">
+    <div class="section-icon" style="background:#dcedf9;color:#0c447c">PM</div>
+    <div>
+      <div class="section-title">Project Management Team <span class="section-count">/ 10 members</span></div>
+    </div>
+    <span class="section-note" style="background:#dcedf9;color:#0c447c">Led by Mo &amp; Ben</span>
+  </div>
+  <div class="cards">
+    <div class="card" data-name="Mohamed Ba Mo" data-role="PM Team Lead">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#185fa5;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#dcedf9;color:#0c447c">MB</div><div class="card-info"><div class="card-name">Mohamed Ba (Mo)</div><div class="card-role">PM Team Lead · Jun 20 co-lead</div></div></div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:mohamed.smyb@gmail.com">mohamed.smyb@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-lead">PM Lead</span></div>
+    </div>
+    <div class="card" data-name="Ben Benoit Pepicq" data-role="PM Team Lead communications">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#185fa5;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#dcedf9;color:#0c447c">BP</div><div class="card-info"><div class="card-name">Ben (Benoit Pepicq)</div><div class="card-role">PM Team Lead · Comms rollout</div></div></div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:benoit.pepicq@proton.me">benoit.pepicq@proton.me</a></div>
+      <div class="card-tags"><span class="tag tag-lead">PM Lead</span></div>
+    </div>
+    <div class="card" data-name="Victor Ohiri" data-role="Project Manager House League Tournament">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#185fa5;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#dcedf9;color:#0c447c">V</div><div class="card-info"><div class="card-name">Victor (Ohiri)</div><div class="card-role">Project Manager · House League &amp; Tournament</div></div></div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:ohirivictor9@gmail.com">ohirivictor9@gmail.com</a></div>
+    </div>
+    <div class="card" data-name="Harpreet Kaur" data-role="Project Manager Educational Sessions">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#e24b4a;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#fce8e8;color:#791f1f">H</div><div class="card-info"><div class="card-name">Harpreet Kaur</div><div class="card-role">Project Manager · Educational Sessions</div></div></div>
+      <div class="card-status"><div class="status-dot status-attn"></div><span class="status-label s-attn">Needs attention</span></div>
+      <div class="card-contact"><a href="mailto:hsembhi3094@gmail.com">hsembhi3094@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-critical">Scope not set</span></div>
+    </div>
+    <div class="card" data-name="Thilsath" data-role="Project Manager Teaser YIP">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#ba7517;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#faeeda;color:#633806">T</div><div class="card-info"><div class="card-name">Thilsath</div><div class="card-role">Project Manager · Jun 12 Teaser · YIP</div></div></div>
+      <div class="card-status"><div class="status-dot status-watching"></div><span class="status-label s-watching">Monitoring</span></div>
+      <div class="card-contact"><a href="mailto:thilsath07@gmail.com">thilsath07@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-blocked">Dual role</span></div>
+    </div>
+    <div class="card" data-name="Beamlak" data-role="Project Coordinator CSJ">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#888780;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#f1efe8;color:#444441">BL</div><div class="card-info"><div class="card-name">Beamlak</div><div class="card-role">Project Coordinator · CSJ team</div></div></div>
+      <div class="card-status"><div class="status-dot status-onboard"></div><span class="status-label s-onboard">Onboarding</span></div>
+      <div class="card-contact"><a href="mailto:beamlak225@gmail.com">beamlak225@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-new">New</span></div>
+    </div>
+    <div class="card" data-name="Tamish Behal" data-role="Project Coordinator Marketing">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#888780;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#f1efe8;color:#444441">TM</div><div class="card-info"><div class="card-name">Tamish Behal</div><div class="card-role">Project Coordinator → M&amp;P (proposed)</div></div></div>
+      <div class="card-status"><div class="status-dot status-onboard"></div><span class="status-label s-onboard">Onboarding</span></div>
+      <div class="card-contact"><a href="mailto:tamishbehal1714@gmail.com">tamishbehal1714@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-new">New</span></div>
+    </div>
+    <div class="card" data-name="Marcela Viana Souza" data-role="Project Coordinator Marketing">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#888780;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#f1efe8;color:#444441">MC</div><div class="card-info"><div class="card-name">Marcela Viana Souza</div><div class="card-role">Project Coordinator → M&amp;P (proposed)</div></div></div>
+      <div class="card-status"><div class="status-dot status-onboard"></div><span class="status-label s-onboard">Onboarding</span></div>
+      <div class="card-contact"><a href="mailto:marcelavianasouza@gmail.com">marcelavianasouza@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-new">New</span></div>
+    </div>
+    <div class="card" data-name="Sampada Kothekar" data-role="Project Coordinator survey databases">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#888780;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#f1efe8;color:#444441">SP</div><div class="card-info"><div class="card-name">Sampada Kothekar</div><div class="card-role">Project Coordinator → Survey &amp; outreach</div></div></div>
+      <div class="card-status"><div class="status-dot status-onboard"></div><span class="status-label s-onboard">Onboarding</span></div>
+      <div class="card-contact"><a href="mailto:sampadakothekar@gmail.com">sampadakothekar@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-new">New</span></div>
+    </div>
+    <div class="card" data-name="John Jarlos" data-role="Project Coordinator Teaser June event">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#888780;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#f1efe8;color:#444441">JA</div><div class="card-info"><div class="card-name">John (Jarlos)</div><div class="card-role">Project Coordinator · Teaser + Jun 20</div></div></div>
+      <div class="card-status"><div class="status-dot status-onboard"></div><span class="status-label s-onboard">Onboarding</span></div>
+      <div class="card-contact"><a href="mailto:jarlos.johnroyb@gmail.com">jarlos.johnroyb@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-new">New</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- M&P -->
+<div class="section" data-team="mp">
+  <div class="section-header">
+    <div class="section-icon" style="background:#faecea;color:#712b13">M&P</div>
+    <div>
+      <div class="section-title">Marketing &amp; Promotions <span class="section-count">/ 3 members</span></div>
+    </div>
+    <span class="section-note" style="background:#fff4e0;color:#8a5c10">Blocked — needs databases</span>
+  </div>
+  <div class="cards">
+    <div class="card" data-name="Antonin Viet" data-role="Marketing Promotions Lead">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#ba7517;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#faecea;color:#712b13">AV</div><div class="card-info"><div class="card-name">Antonin Viet</div><div class="card-role">M&amp;P Team Lead</div></div></div>
+      <div class="card-status"><div class="status-dot status-watching"></div><span class="status-label s-watching">Monitoring</span></div>
+      <div class="card-contact"><a href="mailto:antonin.viet@gmail.com">antonin.viet@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-lead">M&amp;P Lead</span><span class="tag tag-blocked">Blocked</span></div>
+    </div>
+    <div class="card" data-name="Aerelle Pakingan" data-role="Marketing Promotions Coordinator">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#993c1d;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#faecea;color:#712b13">AE</div><div class="card-info"><div class="card-name">Aerelle Pakingan</div><div class="card-role">M&amp;P Coordinator</div></div></div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:aerelle.pakingan@gmail.com">aerelle.pakingan@gmail.com</a></div>
+    </div>
+    <div class="card" data-name="Mubashera Mashraka Muba" data-role="Marketing Promotions Coordinator June events">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#ba7517;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#faecea;color:#712b13">MM</div><div class="card-info"><div class="card-name">Mubashera (Muba)</div><div class="card-role">M&amp;P Coordinator · Teaser · Jun 20</div></div></div>
+      <div class="card-status"><div class="status-dot status-watching"></div><span class="status-label s-watching">Monitoring</span></div>
+      <div class="card-contact"><a href="mailto:mashrakam@gmail.com">mashrakam@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-blocked">Multi-project</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- WEB DEV -->
+<div class="section" data-team="web">
+  <div class="section-header">
+    <div class="section-icon" style="background:#d8f2e9;color:#085041">WEB</div>
+    <div>
+      <div class="section-title">Website Development <span class="section-count">/ 4 members</span></div>
+    </div>
+    <span class="section-note" style="background:#d8f2e9;color:#085041">Guru oversight</span>
+  </div>
+  <div class="cards">
+    <div class="card" data-name="Amarpreet Singh Amar" data-role="Web Developer Lead">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#1d9e75;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#d8f2e9;color:#085041">AS</div><div class="card-info"><div class="card-name">Amarpreet Singh</div><div class="card-role">Web Dev Lead</div></div></div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:amarpreet.singh@whcfc.ca">amarpreet.singh@whcfc.ca</a><br>647-570-0664</div>
+      <div class="card-tags"><span class="tag tag-lead">Web Lead</span></div>
+    </div>
+    <div class="card" data-name="Long Cao" data-role="Website Developer">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#1d9e75;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#d8f2e9;color:#085041">LC</div><div class="card-info"><div class="card-name">Long Cao</div><div class="card-role">Website Developer</div></div></div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:caolong1851@outlook.com">caolong1851@outlook.com</a><br>431-554-6591</div>
+    </div>
+    <div class="card" data-name="Robert Devasia" data-role="Website Developer">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#1d9e75;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#d8f2e9;color:#085041">RD</div><div class="card-info"><div class="card-name">Robert Devasia</div><div class="card-role">Website Developer</div></div></div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:robertdevasia@outlook.com">robertdevasia@outlook.com</a><br>437-878-0829</div>
+    </div>
+    <div class="card" data-name="Stephen Remmi" data-role="Website Developer">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#1d9e75;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#d8f2e9;color:#085041">SR</div><div class="card-info"><div class="card-name">Stephen Remmi</div><div class="card-role">Website Developer</div></div></div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:stephenremmi777@gmail.com">stephenremmi777@gmail.com</a><br>437-757-7969</div>
+    </div>
+  </div>
+</div>
+
+<!-- YIP -->
+<div class="section" data-team="yip">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fef3dc;color:#633806">YIP</div>
+    <div>
+      <div class="section-title">YIP Team <span class="section-count">/ 4 members</span></div>
+    </div>
+    <span class="section-note" style="background:#faeae6;color:#8a2c18">Lead uncertain</span>
+  </div>
+  <div class="cards">
+    <div class="card" data-name="Navin Doodnath" data-role="YIP Lead Toronto Skillz">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#ba7517;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#fef3dc;color:#633806">ND</div><div class="card-info"><div class="card-name">Navin Doodnath</div><div class="card-role">YIP Team Lead</div></div></div>
+      <div class="card-status"><div class="status-dot status-watching"></div><span class="status-label s-watching">Monitoring</span></div>
+      <div class="card-contact"><a href="mailto:navin@torontoskillz.com">navin@torontoskillz.com</a></div>
+      <div class="card-tags"><span class="tag tag-lead">YIP Lead</span><span class="tag tag-uncertain">Return uncertain</span></div>
+    </div>
+    <div class="card" data-name="Thilsath YIP" data-role="YIP Project Team">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#ba7517;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#fef3dc;color:#633806">T</div><div class="card-info"><div class="card-name">Thilsath</div><div class="card-role">YIP Project Team (also PM)</div></div></div>
+      <div class="card-status"><div class="status-dot status-watching"></div><span class="status-label s-watching">Monitoring</span></div>
+      <div class="card-contact"><a href="mailto:thilsath07@gmail.com">thilsath07@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-blocked">Dual role strain</span></div>
+    </div>
+    <div class="card" data-name="Emmanuel chaak" data-role="YIP Project Team Survey Outreach">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#e24b4a;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#fce8e8;color:#791f1f">E</div><div class="card-info"><div class="card-name">Emmanuel</div><div class="card-role">YIP Project Team · Survey · Jun 20</div></div></div>
+      <div class="card-status"><div class="status-dot status-attn"></div><span class="status-label s-attn">Needs attention</span></div>
+      <div class="card-contact"><a href="mailto:chaak2007@gmail.com">chaak2007@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-overloaded">4+ workstreams</span></div>
+    </div>
+    <div class="card" data-name="Keerthy Krishnakumar" data-role="CCSF Fund Application YIP">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#e24b4a;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#fce8e8;color:#791f1f">KK</div><div class="card-info"><div class="card-name">Keerthy Krishnakumar</div><div class="card-role">CCSF Fund Application</div></div></div>
+      <div class="card-status"><div class="status-dot status-attn"></div><span class="status-label s-attn">Needs attention</span></div>
+      <div class="card-contact"><a href="mailto:4444keerthy4444@gmail.com">4444keerthy4444@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-critical">Underperforming</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FINANCE -->
+<div class="section" data-team="fin">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e8f3d8;color:#27500a">FIN</div>
+    <div>
+      <div class="section-title">Financial Management <span class="section-count">/ 2 members</span></div>
+    </div>
+    <span class="section-note" style="background:#e8f3d8;color:#27500a">CSJ + Tax Return active</span>
+  </div>
+  <div class="cards">
+    <div class="card" data-name="David Hahn Finance" data-role="Finance Lead CMA Budget Tax">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#639922;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#e8f3d8;color:#27500a">DH</div><div class="card-info"><div class="card-name">David Hahn (CMA)</div><div class="card-role">Finance Team Lead · Board Member</div></div></div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:daveh.cma@gmail.com">daveh.cma@gmail.com</a></div>
+      <div class="card-tags"><span class="tag tag-lead">Fin Lead</span></div>
+    </div>
+    <div class="card" data-name="Eugene Zhang" data-role="Finance CSJ Budget">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#639922;border-radius:14px 0 0 14px"></div>
+      <div class="card-top"><div class="avatar" style="background:#e8f3d8;color:#27500a">EZ</div><div class="card-info"><div class="card-name">Eugene Zhang</div><div class="card-role">Finance Team · CSJ application</div></div></div>
+      <div class="card-status"><div class="status-dot status-active"></div><span class="status-label s-active">Active</span></div>
+      <div class="card-contact"><a href="mailto:eugenezhang1993329@live.com">eugenezhang1993329@live.com</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- PARTNERS -->
+<div class="section partner-section" data-team="partner">
+  <div class="section-header">
+    <div class="section-icon" style="background:#f1efe8;color:#444441">PTN</div>
+    <div>
+      <div class="section-title">Partner Organisations <span class="section-count">/ 4 partners</span></div>
+    </div>
+  </div>
+  <div class="partner-cards">
+    <div class="partner-card">
+      <div class="avatar" style="width:38px;height:38px;background:#e8e6f6;color:#3c3489;font-size:12px">42V</div>
+      <div><div class="partner-org">42 Voices</div><div class="partner-name">Kethees Navaratnam</div><div style="font-size:11px;color:#888;margin-top:2px"><a href="mailto:nkethees3@yahoo.com" style="color:inherit;text-decoration:none">nkethees3@yahoo.com</a></div></div>
+    </div>
+    <div class="partner-card">
+      <div class="avatar" style="width:38px;height:38px;background:#d8f2e9;color:#085041;font-size:11px">TS</div>
+      <div><div class="partner-org">Toronto Skillz</div><div class="partner-name">Jake Doodnath</div><div style="font-size:11px;color:#888;margin-top:2px"><a href="mailto:jake@torontoskillz.com" style="color:inherit;text-decoration:none">jake@torontoskillz.com</a></div></div>
+    </div>
+    <div class="partner-card">
+      <div class="avatar" style="width:38px;height:38px;background:#fef3dc;color:#633806;font-size:11px">CN</div>
+      <div><div class="partner-org">Code Ninjas</div><div class="partner-name">Sharmila Sivasankaran</div><div style="font-size:11px;color:#888;margin-top:2px"><a href="mailto:sharmila.sivasankaran@codeninjas.com" style="color:inherit;text-decoration:none">sharmila.sivasankaran@codeninjas.com</a></div></div>
+    </div>
+    <div class="partner-card">
+      <div class="avatar" style="width:38px;height:38px;background:#faecea;color:#712b13;font-size:10px">MC</div>
+      <div><div class="partner-org">MCASS Canada</div><div class="partner-name">Mohazzama Muhtaj</div><div style="font-size:11px;color:#888;margin-top:2px"><a href="mailto:mohazzama.muhtaj@mcasscanada.com" style="color:inherit;text-decoration:none">mohazzama.muhtaj@mcasscanada.com</a></div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer class="page-footer">
+  <strong>Scarborough Connects 2026</strong> — Where Scarborough comes together &nbsp;·&nbsp; White Haven Community Football Club &nbsp;·&nbsp; April 2026<br>
+  <span style="margin-top:6px;display:block">For questions contact <a href="mailto:fcwhitehaven@gmail.com" style="color:var(--green)">fcwhitehaven@gmail.com</a> · Joe Fernandes 416-558-1330</span>
+</footer>
+
+<script>
+function filter(team, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section').forEach(s => {
+    if (team === 'all') s.classList.remove('hidden');
+    else s.classList.toggle('hidden', s.dataset.team !== team);
+  });
+  checkEmpty();
+}
+
+function search(q) {
+  const qn = q.toLowerCase().trim();
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    if (b.textContent.trim() === 'All') b.classList.add('active');
+    else b.classList.remove('active');
+  });
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('hidden'));
+  if (!qn) {
+    document.querySelectorAll('.card, .partner-card').forEach(c => c.style.display = '');
+    checkEmpty(); return;
+  }
+  document.querySelectorAll('.card').forEach(c => {
+    const txt = ((c.dataset.name || '') + ' ' + (c.dataset.role || '') + ' ' + c.innerText).toLowerCase();
+    c.style.display = txt.includes(qn) ? '' : 'none';
+  });
+  document.querySelectorAll('.partner-card').forEach(c => {
+    c.style.display = c.innerText.toLowerCase().includes(qn) ? '' : 'none';
+  });
+  checkEmpty();
+}
+
+function checkEmpty() {
+  const nr = document.getElementById('nr');
+  const visible = [...document.querySelectorAll('.card')].some(c => c.style.display !== 'none' && !c.closest('.section.hidden'));
+  nr.style.display = visible ? 'none' : 'block';
+}
+</script>
+</body>
+</html>
